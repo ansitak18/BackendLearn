@@ -1,12 +1,9 @@
-const express = require('express');
+// this server.js file is responsible to start the server
 
-const app = express()
+const app = require("./src/app") /*we required app.js file using app which
+ holds the instance (named express) of server and in this server.js file it is stored inside app named variable*/
 
-app.get("/", (req, res) => {
-    res.send("Hello Server")
+
+app.listen(3000, () => {
+    console.log("Server is running at port 3000")
 })
-
-app.get("/about", (req, res) =>{
-    res.send("Just learning new things and diving into backend development.")
-})
-app.listen(3000)
