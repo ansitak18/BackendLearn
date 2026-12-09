@@ -25,3 +25,12 @@ app.get("/about", (req, res) =>{
 app.listen(3000) //server is started using listen() method 
 */
 
+
+## CRUD 
+### C => Create
+### R => Read
+### U => Update
+### D => Delete
+
+// ani wP1Q9pXQVFABJT2f
+
