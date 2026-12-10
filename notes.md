@@ -34,3 +34,10 @@ app.listen(3000) //server is started using listen() method
 
 // ani wP1Q9pXQVFABJT2f
 
+// Mongoose package is used to establish connection between server and database 
+
+#### Schema Creation => To tell database how our data will be shown.
+
+#### find() => reads all the data and returns it in an array. Returns an array of object. We can also give condition in this method also. And returns an empty array if there is no such data or query. [] or [{}, {}, {}....]
+
+#### findOne() => reads one particular data we have defined inside this method. Returns single object. And it returns null if we give a certain condition which does not exist. {} or null

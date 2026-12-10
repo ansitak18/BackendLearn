@@ -1,68 +1,65 @@
 // main work of app.js file to create the server
 
 const express = require("express");
+const { dlopen } = require("process");
+const noteModel = require("./models/note.model");
 
 const app = express() //instance of server created and held into variable named app.
 
 app.use(express.json()) //middleware
+/**
+ * POST /notes => Create a note
+ * GET  /notes => Get all notes 
+ * DELETE /notes/:id => Delete a note
+ * PATCH  /notes/:id => Update a note
+ */
 
-const notes = []
+app.post("/notes", async (req, res) => {
 
-/* title , description */
-
-/* Method => POST & api name => /notes */
-app.post('/notes', (req, res) => {
-    notes.push(req.body)
+    const data = req.body // { title, description }
+    await noteModel.create({
+        title: data.title,
+        description: data.description,
+    })
 
     res.status(201).json({
         message: "note created successfully"
-    }) //201 is status code
-
+    })
 })
 
-/** Method => GET & api name => /notes */
-app.get('/notes', (req,res) => {
+app.get("/notes", async (req, res) => {
+    
+    const notes = await noteModel.find() //find always returns an array [] and it reads all the notes created and store it in that array
+
     res.status(200).json({
-        message: "notes fetched successfully",
+        message: "Notes fetched successfully",
         notes: notes
     })
 })
 
-/* Method => DELETE & api name => /notes/:index    
- here in api name which is /notes/:index , /notes/ is static 
- which means it will not change and whatever is written after : is 
- dynamic which is index in this api name.
- /notes/1 => this means the note stored in array with index location 
- 1 will be deleted and so on.
- and this index(i.e. dynamic data) is called Params in express
-*/
-app.delete('/notes/:index', (req, res) => {
-
-    const index = req.params.index //to access the value of index which is deleted and stored in index named variable.
+app.delete("/notes/:id", async (req, res) => {
     
-    delete notes[ index ]
-
-    res.status(200).json({
-        message: "note deleted successfully"
+    const id = req.params.id
+    await noteModel.findOneAndDelete({
+        _id: id
     })
-
-
-})
-
-
-/** Method => PATCH & api name => /notes/:index */
-app.patch('/notes/:index', (req, res) => {
-
-    const index = req.params.index
-    const description = req.body.description
-    const title = req.body.title
-
-    notes[ index ].description = description 
-    notes[ index ].title = title
-
+     
     res.status(200).json({
-        message: "note updated successfully"
+        message: "Note deleted successfully"
     })
 })
+
+app.patch("/notes/:id", async (req, res) => {
+    const id = req.params.id
+    const description = req.body.description 
+
+    await noteModel.findOneAndUpdate({ _id: id } , 
+        { description: description})
+
+    res.status(200).json({
+        message: "Note updated successfully"
+    })
+})
+
 
 module.exports = app 
